@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Meter App</title>
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif, 'Segoe UI', 'Myanmar3', sans-serif;
+    }
+
+    body {
+      background-color: #ffdeeb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card-container {
+      width: 350px;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      text-align: center;
+      position: relative;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    .bear-img, .cat-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    h2, h3 {
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    /* Button Styling */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      min-height: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s;
+    }
+
+    #yes-btn {
+      background-color: #ff477e;
+      color: white;
+      box-shadow: 0 4px 10px rgba(255, 71, 126, 0.4);
+    }
+
+    #no-btn {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      border: 1px solid #ddd;
+    }
+
+    /* Progress Bar Styling */
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background-color: #ffe6ed;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    #progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff758c, #ff477e);
+      transition: width 0.1s linear;
+    }
+
+    #meter-number {
+      font-size: 2.5rem;
+      color: #ff477e;
+      margin: 10px 0;
+    }
+
+    .envelope {
+      margin-top: 15px;
+      padding: 12px;
+      background-color: #ffe6ed;
+      border: 2px dashed #ff477e;
+      border-radius: 10px;
+      color: #d63384;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Message Popup Styling */
+    .popup {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 300px;
+      text-align: center;
+      border: 2px solid #ff7eb3;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .popup-content p {
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    .forever {
+      font-style: italic;
+      color: #ff477e !important;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      background: #ff477e;
+      color: white;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    
+    <!-- Step 1: Question Box -->
+    <div id="question-box" class="box">
+      <img src="https://media.tenor.com/gU814L2i35AAAAAC/milk-and-mocha-bear.gif" alt="Cute Bear" class="bear-img" />
+      <h2>ကိုယ့်ကိုစိတ်ဆိုးနေသေးလား? 🥺</h2>
+      <div class="btn-group">
+        <button id="yes-btn" onclick="startLoveMeter()">❤️ မဆိုးတော့ပါဘူးရှင်</button>
+        <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">❌ ဆိုးတယ်</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Love Meter -->
+    <div id="meter-box" class="box hide">
+      <img src="https://media.tenor.com/vHqB-K_wXy8AAAAi/milk-and-mocha.gif" alt="Cute Bear" class="bear-img" />
+      <h3 id="meter-status">Measuring love level...</h3>
+      <h1 id="meter-number">0%</h1>
+      <div class="progress-bar-bg">
+        <div id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Letter Container -->
+    <div id="letter-box" class="box hide">
+      <img src="https://media.tenor.com/f0s68bJ6330AAAAi/cat-love.gif" alt="Cute Cat" class="cat-img" />
+      <h2>I KNEW IT! ❤️</h2>
+      <p style="color: #ff477e; font-weight: bold;">I love you 1000%</p>
+      
+      <div class="envelope" onclick="openLetter()">
+        📩 Click the envelope to open my letter
+      </div>
+    </div>
+
+    <!-- Step 4: Final Confession Popup -->
+    <div id="message-popup" class="popup hide">
+      <div class="popup-content">
+        <h3>Dear Special Someone 💖</h3>
+        <p>
+          ရင်ထဲမှာရှိတဲ့ စကားတွေကို မင်းကို ပြောပြချင်လို့ပါ။ <br/>
+          အမြဲတမ်း ဘေးနားမှာရှိပေးလို့ ကျေးဇူးအများကြီးတင်ပါတယ်နော်။ 🌸
+        </p>
+        <p class="forever">Forever Yours 💕</p>
+        <button class="close-btn" onclick="closeLetter()">Click to close letter 💌</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // "NO" Button ပြေးခိုင်းသည့် Function
+    function moveNoButton() {
+      const noBtn = document.getElementById('no-btn');
+      // Random X & Y Positions
+      const x = (Math.random() - 0.5) * 200;
+      const y = (Math.random() - 0.5) * 200;
+      
+      gsap.to(noBtn, {
+        x: x,
+        y: y,
+        duration: 0.2
+      });
+    }
+
+    // Love Meter တက်သွားသည့် Function
+    function startLoveMeter() {
+      document.getElementById('question-box').classList.add('hide');
+      document.getElementById('meter-box').classList.remove('hide');
+
+      let percentage = 0;
+      const meterNumber = document.getElementById('meter-number');
+      const progressBar = document.getElementById('progress-bar');
+      const meterStatus = document.getElementById('meter-status');
+
+      const interval = setInterval(() => {
+        percentage += Math.floor(Math.random() * 25) + 8;
+
+        if (percentage > 300 && percentage < 700) {
+          meterStatus.innerText = "It's growing fast! 🚀";
+        } else if (percentage >= 700 && percentage < 1000) {
+          meterStatus.innerText = "Almost maximum capacity! 💥";
+        } else if (percentage >= 1000) {
+          percentage = 1000;
+          meterStatus.innerText = "OVERFLOWING WITH LOVE! ❤️";
+          clearInterval(interval);
+
+          // 1000% ပြည့်သွားပါက စာအိတ် စာမျက်နှာသို့ ရောက်မည်
+          setTimeout(() => {
+            document.getElementById('meter-box').classList.add('hide');
+            document.getElementById('letter-box').classList.remove('hide');
+          }, 1200);
+        }
+
+        meterNumber.innerText = `${percentage}%`;
+        progressBar.style.width = `${Math.min((percentage / 1000) * 100, 100)}%`;
+      }, 100);
+    }
+
+    // Popup ပွင့်/ပိတ် လုပ်ဆောင်ချက်
+    function openLetter() {
+      document.getElementById('message-popup').classList.remove('hide');
+    }
+
+    function closeLetter() {
+      document.getElementById('message-popup').classList.add('hide');
+    }
+  </script>
+
+</body>
+</html>
