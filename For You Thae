@@ -165,10 +165,10 @@
     <!-- Step 1: Question Box -->
     <div id="question-box" class="box">
       <img src="https://media.tenor.com/gU814L2i35AAAAAC/milk-and-mocha-bear.gif" alt="Cute Bear" class="bear-img" />
-      <h2>ကိုယ့်ကိုစိတ်ဆိုးနေသေးလား? 🥺</h2>
+      <h2>ပြန်ချစ်ပေးနိုင်မလား😪</h2>
       <div class="btn-group">
-        <button id="yes-btn" onclick="startLoveMeter()">❤️ မဆိုးတော့ပါဘူးရှင်</button>
-        <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">❌ ဆိုးတယ်</button>
+        <button id="yes-btn" onclick="startLoveMeter()">❤️ ချစ်တယ်နော်ငါလဲ</button>
+        <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">❌ မချစ်နိုင်ဘူး</button>
       </div>
     </div>
 
